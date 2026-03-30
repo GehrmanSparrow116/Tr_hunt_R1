@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Riddle Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Torch flicker elements -->
+  <div class="torch torch-left">🔦</div>
+  <div class="torch torch-right">🔦</div>
+
+  <!-- Main App -->
+  <div class="app" id="app">
+
+    <!-- Set Not Found Screen -->
+    <div class="screen" id="screen-notfound" hidden>
+      <div class="scroll-card">
+        <div class="scroll-inner">
+          <span class="icon-large">🗺️</span>
+          <h1 class="title">No Map Found</h1>
+          <p class="subtitle">The riddle set you seek does not exist.<br/>Check your URL and try again.</p>
+          <p class="hint">Use <code>?set=1</code> through <code>?set=6</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Riddle Screen -->
+    <div class="screen" id="screen-riddle" hidden>
+      <div class="scroll-card">
+        <div class="scroll-inner">
+
+          <div class="set-badge" id="set-badge">Quest I</div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+
+          <div class="riddle-counter" id="riddle-counter">Riddle 1 of 5</div>
+
+          <div class="riddle-section">
+            <span class="riddle-icon">🔍</span>
+            <p class="riddle-text" id="riddle-text"></p>
+          </div>
+
+          <div class="input-group">
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="Your answer…"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button class="submit-btn" id="submit-btn" onclick="checkAnswer()">
+              <span>Submit</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Congratulations Screen -->
+    <div class="screen" id="screen-congrats" hidden>
+      <div class="scroll-card congrats-card">
+        <div class="scroll-inner">
+          <div class="confetti-burst" id="confetti-burst"></div>
+          <span class="icon-large trophy-anim">🏆</span>
+          <h1 class="title congrats-title">You Did It!</h1>
+          <p class="subtitle" id="congrats-message">All riddles solved. You are a true seeker of knowledge.</p>
+          <div class="stars">✦ ✦ ✦</div>
+          <button class="restart-btn" onclick="restartGame()">
+            ↺ Restart Quest
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="riddles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
